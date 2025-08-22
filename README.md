@@ -77,54 +77,39 @@ O serviço registra logs para:
 
 1. Faça um repositório no seu GitHub para ser compartilhado com o time.
 
-
 ## Como Executar
 
-# 1. Construir a imagem do consumer
-docker build -f Dockerfile.mac -t kafka-consumer-microservice .
+### Comandos Docker e Docker Compose
 
-# 2. Construir a imagem do mock server
-docker build -f Dockerfile.mock -t mock-api-server .
+```bash
+# Construir a imagem
+docker build -f Dockerfile -t kafka-consumer-microservice .
 
-# 3. Executar o ambiente completo
-docker-compose -f docker-compose.mac.yml up -d
+# Executar o ambiente completo
+docker-compose -f docker-compose.yml up -d
 
-# 4. Verificar se tudo está funcionando
-docker-compose -f docker-compose.mac.yml ps
+# Verificar status dos containers
+docker-compose -f docker-compose.yml ps
 
-# 5. Ver logs do consumer
-docker-compose -f docker-compose.mac.yml logs kafka-consumer
+# Ver logs do consumer
+docker-compose -f docker-compose.yml logs kafka-consumer
 
-# 6. Enviar mensagem de teste
+# Enviar mensagem de teste
 echo '{"ordemDeVenda":"order123","etapaAtual":"FATURADO"}' | docker exec -i kafka kafka-console-producer --topic challenge-topic --bootstrap-server localhost:9092
 
-# 7. Parar o ambiente
-docker-compose -f docker-compose.mac.yml down
+# Ver processamento da mensagem
+docker-compose -f docker-compose.yml logs kafka-consumer | tail -10
+
+# Ver logs em tempo real
+docker-compose -f docker-compose.yml logs -f kafka-consumer
+
+# Listar tópicos Kafka
+docker exec kafka kafka-topics --list --bootstrap-server localhost:9092
+
+# Parar ambiente
+docker-compose -f docker-compose.yml down
 ```
 
-#### Para Linux:
-
-# 1. Construir a imagem do consumer
-docker build -f Dockerfile.linux -t kafka-consumer-microservice .
-
-# 2. Construir a imagem do mock server
-docker build -f Dockerfile.mock -t mock-api-server .
-
-# 3. Executar o ambiente completo
-docker-compose -f docker-compose.linux.yml up -d
-
-# 4. Verificar se tudo está funcionando
-docker-compose -f docker-compose.linux.yml ps
-
-# 5. Ver logs do consumer
-docker-compose -f docker-compose.linux.yml logs kafka-consumer
-
-# 6. Enviar mensagem de teste
-echo '{"ordemDeVenda":"order123","etapaAtual":"FATURADO"}' | docker exec -i kafka kafka-console-producer --topic challenge-topic --bootstrap-server localhost:9092
-
-# 7. Parar o ambiente
-docker-compose -f docker-compose.linux.yml down
-```
 
 #### Estrutura Adicionais:
 
